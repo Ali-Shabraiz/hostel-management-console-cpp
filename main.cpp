@@ -134,3 +134,18 @@ int readInt(string message, int min, int max)
         if (valid)
         {
             int value = stoi(input);
+
+            if (value >= min && value <= max)
+            {
+                return value;
+            }
+        }
+
+        cout << RED << "\nInvalid input! Enter a value between "
+            << min << " and " << max << ".\n\n" << RESET;
+    }
+}
+
+// -----------------------------------------
+// Input validation for text
+// -----------------------------------------
