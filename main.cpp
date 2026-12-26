@@ -219,3 +219,21 @@ bool roomOccupied(int room)
 // -----------------------------------------
 // Display individual student
 // -----------------------------------------
+void displayStudent(Student* s)
+{
+    cout << "\n--------------------------------";
+    cout << "\nStudent ID: " << s->id;
+    cout << "\nName: " << s->name;
+    cout << "\nFather Name: " << s->fatherName;
+    cout << "\nDepartment: " << s->department;
+    cout << "\nPhone: " << s->phone;
+    cout << "\nAddress: " << s->address;
+    cout << "\nRoom Number: " << s->roomNumber;
+    cout << "\nHostel Fee: Rs. " << s->hostelFee;
+    cout << "\nFee Status: " << (s->feePaid ? "Paid" : "Unpaid");
+    cout << "\n--------------------------------\n";
+}
+
+// -----------------------------------------
+// Add new student
+// -----------------------------------------
