@@ -994,3 +994,38 @@ void loadData()
 
             s.id = stoi(fields[0]);
             s.name = fields[1];
+            s.fatherName = fields[2];
+            s.department = fields[3];
+            s.phone = fields[4];
+            s.address = fields[5];
+            s.roomNumber = stoi(fields[6]);
+            s.hostelFee = stof(fields[7]);
+            s.feePaid = (fields[8] == "1");
+
+            // Validate loaded records
+            if (s.id <= 0 ||
+                s.roomNumber < 1 ||
+                s.roomNumber > TOTAL_ROOMS ||
+                s.hostelFee < 0 ||
+                findStudent(s.id) != -1 ||
+                roomOccupied(s.roomNumber))
+            {
+                continue;
+            }
+
+            students[totalStudents] = s;
+            totalStudents++;
+        }
+        catch (...)
+        {
+            // Skip invalid records
+            continue;
+        }
+    }
+
+    file.close();
+}
+
+// =========================================
+// MAIN MENU
+// =========================================
