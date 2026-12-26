@@ -505,3 +505,41 @@ void viewAllRooms()
             << setw(7) << ROOM_CAPACITY - count
             << (count == 0 ? GREEN : count < ROOM_CAPACITY ? YELLOW : RED)
             << setw(19) << status << RESET;
+
+        if (count == 0)
+        {
+            cout << setw(14) << "-" << "-" << "\n";
+        }
+
+        bool first = true;
+
+        for (int i = 0; i < totalStudents; i++)
+        {
+            if (students[i].roomNumber == room)
+            {
+                // From the second student on, leave the room columns blank
+                if (!first)
+                {
+                    cout << setw(45) << "";
+                }
+
+                cout << setw(14) << students[i].id << students[i].name << "\n";
+                first = false;
+            }
+        }
+
+        cout << line << "\n";
+    }
+
+    cout << "\nTotal Rooms: " << TOTAL_ROOMS;
+    cout << "\nFull Rooms: " << fullRooms;
+    cout << "\nTotal Beds: " << TOTAL_ROOMS * ROOM_CAPACITY;
+    cout << "\nOccupied Beds: " << totalStudents;
+    cout << "\nFree Beds: " << TOTAL_ROOMS * ROOM_CAPACITY - totalStudents;
+
+    pauseScreen();
+}
+
+// -----------------------------------------
+// View available rooms
+// -----------------------------------------
