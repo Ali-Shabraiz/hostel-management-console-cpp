@@ -257,3 +257,14 @@ void addStudent()
     if (findStudent(s.id) != -1)
     {
         cout << RED << "\nStudent ID already exists!" << RESET;
+        pauseScreen();
+        return;
+    }
+
+    s.name = readText("Enter Student Name: ");
+    s.fatherName = readText("Enter Father Name: ");
+    s.department = readText("Enter Department: ");
+    s.phone = readText("Enter Phone Number: ");
+    s.address = readText("Enter Address: ");
+
+    s.roomNumber = readInt("Enter Room Number (1-20): ", 1, TOTAL_ROOMS);
