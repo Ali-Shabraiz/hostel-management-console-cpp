@@ -177,3 +177,19 @@ string readText(string message)
 // -----------------------------------------
 // Find student using ID
 // -----------------------------------------
+int findStudent(int id)
+{
+    for (int i = 0; i < totalStudents; i++)
+    {
+        if (students[i].id == id)
+        {
+            return i;
+        }
+    }
+
+    return -1;
+}
+
+// -----------------------------------------
+// Count students living in a room
+// -----------------------------------------
