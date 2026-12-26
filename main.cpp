@@ -100,3 +100,13 @@ void showOption(int number, string text)
 // -----------------------------------------
 // Pause screen
 // -----------------------------------------
+void pauseScreen()
+{
+    cout << "\n\nPress Enter to continue...";
+    string temp;
+    getline(cin, temp);
+}
+
+// -----------------------------------------
+// Input validation for integers
+// -----------------------------------------
