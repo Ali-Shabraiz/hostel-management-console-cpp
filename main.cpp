@@ -428,3 +428,36 @@ void deleteStudent()
     cout << "\nStudent Name: " << students[index].name;
 
     int choice = readInt("\nAre you sure? (1 = Yes, 0 = No): ", 0, 1);
+
+    if (choice == 0)
+    {
+        cout << "\nDeletion cancelled.";
+        pauseScreen();
+        return;
+    }
+
+    int freedRoom = students[index].roomNumber;
+
+    for (int i = index; i < totalStudents - 1; i++)
+    {
+        students[i] = students[i + 1];
+    }
+
+    totalStudents--;
+
+    saveData();
+
+    cout << GREEN << "\nStudent deleted successfully!" << RESET;
+    cout << "\nRoom " << freedRoom << " now has "
+        << ROOM_CAPACITY - countInRoom(freedRoom) << " free bed(s).";
+
+    pauseScreen();
+}
+
+// =========================================
+// ROOM MANAGEMENT
+// =========================================
+
+// -----------------------------------------
+// View all rooms
+// -----------------------------------------
