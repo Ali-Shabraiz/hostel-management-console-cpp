@@ -461,3 +461,47 @@ void deleteStudent()
 // -----------------------------------------
 // View all rooms
 // -----------------------------------------
+void viewAllRooms()
+{
+    clearScreen();
+
+    cout << CYAN << "\n========== ALL HOSTEL ROOMS ==========\n\n" << RESET;
+
+    string line(84, '-');
+    int fullRooms = 0;
+
+    cout << line << "\n";
+    cout << left
+        << setw(8) << "Room"
+        << setw(11) << "Occupied"
+        << setw(7) << "Free"
+        << setw(19) << "Status"
+        << setw(14) << "Student ID"
+        << "Student Name" << "\n";
+    cout << line << "\n";
+
+    for (int room = 1; room <= TOTAL_ROOMS; room++)
+    {
+        int count = countInRoom(room);
+        string status;
+
+        if (count == 0)
+        {
+            status = "Empty";
+        }
+        else if (count < ROOM_CAPACITY)
+        {
+            status = "Partly Occupied";
+        }
+        else
+        {
+            status = "Full";
+            fullRooms++;
+        }
+
+        cout << left
+            << setw(8) << room
+            << setw(11) << count
+            << setw(7) << ROOM_CAPACITY - count
+            << (count == 0 ? GREEN : count < ROOM_CAPACITY ? YELLOW : RED)
+            << setw(19) << status << RESET;
