@@ -826,3 +826,53 @@ void showFeeTable(bool paid)
 // -----------------------------------------
 // Fee statistics
 // -----------------------------------------
+void feeStatistics()
+{
+    clearScreen();
+
+    cout << CYAN << "\n========== FEE STATISTICS ==========\n" << RESET;
+
+    int paidStudents = 0;
+    int unpaidStudents = 0;
+
+    float collectedFee = 0;
+    float pendingFee = 0;
+
+    for (int i = 0; i < totalStudents; i++)
+    {
+        if (students[i].feePaid)
+        {
+            paidStudents++;
+            collectedFee += students[i].hostelFee;
+        }
+        else
+        {
+            unpaidStudents++;
+            pendingFee += students[i].hostelFee;
+        }
+    }
+
+    cout << "\nTotal Students: " << totalStudents;
+
+    cout << "\nPaid Students: " << paidStudents;
+
+    cout << "\nUnpaid Students: " << unpaidStudents;
+
+    cout << "\n\nTotal Fee Collection: Rs. "
+        << collectedFee;
+
+    cout << "\nPending Fee Amount: Rs. "
+        << pendingFee;
+
+    cout << "\nTotal Expected Fee: Rs. "
+        << collectedFee + pendingFee;
+
+    showFeeTable(true);
+    showFeeTable(false);
+
+    pauseScreen();
+}
+
+// -----------------------------------------
+// Fee management menu
+// -----------------------------------------
