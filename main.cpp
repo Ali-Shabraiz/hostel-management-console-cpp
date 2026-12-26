@@ -18,3 +18,21 @@ const int TOTAL_ROOMS = 20;
 const int ROOM_CAPACITY = 5;
 const float HOSTEL_FEE = 15000;
 
+// Student structure
+struct Student
+{
+    int id;
+    string name;
+    string fatherName;
+    string department;
+    string phone;
+    string address;
+    int roomNumber;
+    float hostelFee;
+    bool feePaid;
+};
+
+// Global array and counter
+Student students[MAX_STUDENTS];
+int totalStudents = 0;
+
