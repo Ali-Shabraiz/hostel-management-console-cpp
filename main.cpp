@@ -707,3 +707,32 @@ void payFee()
 
     cout << "\nStudent Name: " << students[index].name;
     cout << "\nTotal Fee: Rs. " << students[index].hostelFee;
+
+    if (students[index].feePaid)
+    {
+        cout << "\n\nFee has already been paid!";
+    }
+    else
+    {
+        int choice = readInt("\nConfirm Payment? (1 = Yes, 0 = No): ", 0, 1);
+
+        if (choice == 1)
+        {
+            students[index].feePaid = true;
+
+            saveData();
+
+            cout << GREEN << "\nPayment successful!" << RESET;
+        }
+        else
+        {
+            cout << "\nPayment cancelled.";
+        }
+    }
+
+    pauseScreen();
+}
+
+// -----------------------------------------
+// View all fee records
+// -----------------------------------------
