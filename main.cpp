@@ -1109,3 +1109,13 @@ void mainMenu()
 // =========================================
 // MAIN FUNCTION
 // =========================================
+int main()
+{
+    system("cls"); // turns on color support in the Windows console
+
+    loadData();
+
+    mainMenu();
+
+    return 0;
+}
