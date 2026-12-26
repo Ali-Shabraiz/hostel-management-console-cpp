@@ -320,3 +320,30 @@ void viewStudents()
     cout << "\n";
 
     cout << string(96, '-') << "\n";
+
+    for (int i = 0; i < totalStudents; i++)
+    {
+        cout << left
+            << setw(6) << students[i].id
+            << setw(17) << students[i].name
+            << setw(17) << students[i].fatherName
+            << setw(12) << students[i].department
+            << setw(15) << students[i].phone
+            << setw(8) << students[i].roomNumber
+            << setw(11) << students[i].hostelFee
+            << (students[i].feePaid ? GREEN : RED)
+            << setw(10) << (students[i].feePaid ? "Paid" : "Unpaid") << RESET;
+
+        cout << "\n";
+    }
+
+    cout << string(96, '-') << "\n";
+
+    cout << "\nTotal Students: " << totalStudents;
+
+    pauseScreen();
+}
+
+// -----------------------------------------
+// Search student
+// -----------------------------------------
