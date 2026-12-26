@@ -591,3 +591,24 @@ void availableRooms()
 // -----------------------------------------
 // Transfer student to another room
 // -----------------------------------------
+void transferRoom()
+{
+    clearScreen();
+
+    cout << CYAN << "\n========== ROOM TRANSFER ==========\n" << RESET;
+
+    int id = readInt("\nEnter Student ID: ", 1, 999999999);
+
+    int index = findStudent(id);
+
+    if (index == -1)
+    {
+        cout << RED << "\nStudent not found!" << RESET;
+        pauseScreen();
+        return;
+    }
+
+    cout << "\nStudent Name: " << students[index].name;
+    cout << "\nCurrent Room: " << students[index].roomNumber;
+
+    int newRoom = readInt("\nEnter New Room Number (1-20): ", 1, TOTAL_ROOMS);
