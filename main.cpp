@@ -36,3 +36,42 @@ struct Student
 Student students[MAX_STUDENTS];
 int totalStudents = 0;
 
+// Function declarations
+void loadData();
+void saveData();
+
+void mainMenu();
+void roomMenu();
+void feeMenu();
+
+void addStudent();
+void viewStudents();
+void searchStudent();
+void updateStudent();
+void deleteStudent();
+
+void viewAllRooms();
+void availableRooms();
+void transferRoom();
+
+void payFee();
+void viewFeeRecords();
+void feeStatistics();
+void showFeeTable(bool paid);
+
+void displayStudent(Student* s);
+int findStudent(int id);
+int countInRoom(int room);
+bool roomOccupied(int room);
+
+int readInt(string message, int min, int max);
+string readText(string message);
+
+void pauseScreen();
+void clearScreen();
+void showHeader(string title);
+void showOption(int number, string text);
+
+// -----------------------------------------
+// Clear screen
+// -----------------------------------------
