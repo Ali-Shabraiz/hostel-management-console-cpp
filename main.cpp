@@ -121,3 +121,16 @@ int readInt(string message, int min, int max)
 
         // Input must have 1 to 9 characters
         bool valid = input.length() >= 1 && input.length() <= 9;
+
+        // Every character must be a digit
+        for (int i = 0; i < input.length() && valid; i++)
+        {
+            if (input[i] < '0' || input[i] > '9')
+            {
+                valid = false;
+            }
+        }
+
+        if (valid)
+        {
+            int value = stoi(input);
