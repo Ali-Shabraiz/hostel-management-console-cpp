@@ -543,3 +543,51 @@ void viewAllRooms()
 // -----------------------------------------
 // View available rooms
 // -----------------------------------------
+void availableRooms()
+{
+    clearScreen();
+
+    cout << CYAN << "\n========== AVAILABLE ROOMS ==========\n\n" << RESET;
+
+    string line(46, '-');
+    int available = 0;
+
+    cout << line << "\n";
+    cout << left
+        << setw(10) << "Room"
+        << setw(12) << "Capacity"
+        << setw(12) << "Occupied"
+        << "Free Beds" << "\n";
+    cout << line << "\n";
+
+    for (int room = 1; room <= TOTAL_ROOMS; room++)
+    {
+        if (!roomOccupied(room))
+        {
+            int count = countInRoom(room);
+
+            cout << left
+                << setw(10) << room
+                << setw(12) << ROOM_CAPACITY
+                << setw(12) << count
+                << ROOM_CAPACITY - count << "\n";
+            available++;
+        }
+    }
+
+    if (available == 0)
+    {
+        cout << "No rooms available!\n";
+    }
+
+    cout << line << "\n";
+
+    cout << "\nRooms with free beds: " << available;
+    cout << "\nFull Rooms: " << TOTAL_ROOMS - available;
+
+    pauseScreen();
+}
+
+// -----------------------------------------
+// Transfer student to another room
+// -----------------------------------------
