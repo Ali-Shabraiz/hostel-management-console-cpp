@@ -193,3 +193,21 @@ int findStudent(int id)
 // -----------------------------------------
 // Count students living in a room
 // -----------------------------------------
+int countInRoom(int room)
+{
+    int count = 0;
+
+    for (int i = 0; i < totalStudents; i++)
+    {
+        if (students[i].roomNumber == room)
+        {
+            count++;
+        }
+    }
+
+    return count;
+}
+
+// -----------------------------------------
+// A room is occupied only when it is full
+// -----------------------------------------
