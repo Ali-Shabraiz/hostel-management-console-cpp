@@ -612,3 +612,34 @@ void transferRoom()
     cout << "\nCurrent Room: " << students[index].roomNumber;
 
     int newRoom = readInt("\nEnter New Room Number (1-20): ", 1, TOTAL_ROOMS);
+
+    if (newRoom == students[index].roomNumber)
+    {
+        cout << "\nStudent is already assigned to this room!";
+        pauseScreen();
+        return;
+    }
+
+    if (roomOccupied(newRoom))
+    {
+        cout << RED << "\nThis room is full!" << RESET;
+        pauseScreen();
+        return;
+    }
+
+    int oldRoom = students[index].roomNumber;
+
+    students[index].roomNumber = newRoom;
+
+    saveData();
+
+    cout << GREEN << "\nRoom transferred successfully!" << RESET;
+    cout << "\nPrevious Room: " << oldRoom;
+    cout << "\nNew Room: " << newRoom;
+
+    pauseScreen();
+}
+
+// -----------------------------------------
+// Room management menu
+// -----------------------------------------
