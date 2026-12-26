@@ -92,3 +92,11 @@ void showHeader(string title)
     cout << "\n" << CYAN << string(64, '=') << RESET << "\n";
 }
 
+void showOption(int number, string text)
+{
+    cout << "\n    " << YELLOW << "[" << number << "]" << RESET << "   " << text;
+}
+
+// -----------------------------------------
+// Pause screen
+// -----------------------------------------
