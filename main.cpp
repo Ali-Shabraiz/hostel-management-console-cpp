@@ -408,3 +408,23 @@ void updateStudent()
 // -----------------------------------------
 // Delete student
 // -----------------------------------------
+void deleteStudent()
+{
+    clearScreen();
+
+    cout << CYAN << "\n========== DELETE STUDENT ==========\n" << RESET;
+
+    int id = readInt("\nEnter Student ID: ", 1, 999999999);
+
+    int index = findStudent(id);
+
+    if (index == -1)
+    {
+        cout << RED << "\nStudent not found!" << RESET;
+        pauseScreen();
+        return;
+    }
+
+    cout << "\nStudent Name: " << students[index].name;
+
+    int choice = readInt("\nAre you sure? (1 = Yes, 0 = No): ", 0, 1);
