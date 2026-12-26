@@ -1060,3 +1060,52 @@ void mainMenu()
         showOption(3, "Search Student");
         showOption(4, "Update Student Record");
         showOption(5, "Delete Student Record");
+        showOption(6, "Room Management");
+        showOption(7, "Fee Management");
+        showOption(8, "Exit System");
+
+        choice = readInt("\n\nEnter Your Choice  " + YELLOW + "> " + RESET, 1, 8);
+
+        switch (choice)
+        {
+        case 1:
+            addStudent();
+            break;
+
+        case 2:
+            viewStudents();
+            break;
+
+        case 3:
+            searchStudent();
+            break;
+
+        case 4:
+            updateStudent();
+            break;
+
+        case 5:
+            deleteStudent();
+            break;
+
+        case 6:
+            roomMenu();
+            break;
+
+        case 7:
+            feeMenu();
+            break;
+
+        case 8:
+            saveData();
+
+            cout << GREEN << "\nThank you for using our system!" << RESET;
+            break;
+        }
+
+    } while (choice != 8);
+}
+
+// =========================================
+// MAIN FUNCTION
+// =========================================
