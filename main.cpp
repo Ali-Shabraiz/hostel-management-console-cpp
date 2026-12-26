@@ -237,3 +237,23 @@ void displayStudent(Student* s)
 // -----------------------------------------
 // Add new student
 // -----------------------------------------
+void addStudent()
+{
+    clearScreen();
+
+    cout << CYAN << "\n========== ADD NEW STUDENT ==========\n" << RESET;
+
+    if (totalStudents >= MAX_STUDENTS)
+    {
+        cout << RED << "\nHostel student limit reached!" << RESET;
+        pauseScreen();
+        return;
+    }
+
+    Student s;
+
+    s.id = readInt("\nEnter Student ID: ", 1, 999999999);
+
+    if (findStudent(s.id) != -1)
+    {
+        cout << RED << "\nStudent ID already exists!" << RESET;
