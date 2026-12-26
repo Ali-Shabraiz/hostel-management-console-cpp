@@ -347,3 +347,29 @@ void viewStudents()
 // -----------------------------------------
 // Search student
 // -----------------------------------------
+void searchStudent()
+{
+    clearScreen();
+
+    cout << CYAN << "\n========== SEARCH STUDENT ==========\n" << RESET;
+
+    int id = readInt("\nEnter Student ID: ", 1, 999999999);
+
+    int index = findStudent(id);
+
+    if (index != -1)
+    {
+        cout << GREEN << "\nStudent Found!" << RESET;
+        displayStudent(&students[index]);
+    }
+    else
+    {
+        cout << RED << "\nStudent not found!" << RESET;
+    }
+
+    pauseScreen();
+}
+
+// -----------------------------------------
+// Update student
+// -----------------------------------------
