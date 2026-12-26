@@ -1029,3 +1029,34 @@ void loadData()
 // =========================================
 // MAIN MENU
 // =========================================
+void mainMenu()
+{
+    int choice;
+
+    do
+    {
+        clearScreen();
+
+        int freeBeds = TOTAL_ROOMS * ROOM_CAPACITY - totalStudents;
+        int unpaid = 0;
+
+        for (int i = 0; i < totalStudents; i++)
+        {
+            if (!students[i].feePaid)
+            {
+                unpaid++;
+            }
+        }
+
+        showHeader("HOSTEL MANAGEMENT SYSTEM");
+
+        cout << "\n  Students: " << totalStudents
+            << "      Free Beds: " << GREEN << freeBeds << RESET
+            << "      Unpaid Fees: " << RED << unpaid << RESET;
+        cout << "\n" << CYAN << string(64, '-') << RESET << "\n";
+
+        showOption(1, "Add New Student");
+        showOption(2, "View All Students");
+        showOption(3, "Search Student");
+        showOption(4, "Update Student Record");
+        showOption(5, "Delete Student Record");
