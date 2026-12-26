@@ -783,3 +783,46 @@ void viewFeeRecords()
 // paid = true  -> paid students
 // paid = false -> unpaid students
 // -----------------------------------------
+void showFeeTable(bool paid)
+{
+    cout << (paid ? GREEN : RED) << "\n\n---------- " << (paid ? "PAID" : "UNPAID")
+        << " STUDENTS ----------\n\n" << RESET;
+
+    cout << left
+        << setw(12) << "ID"
+        << setw(20) << "Name"
+        << setw(15) << "Department"
+        << setw(15) << "Phone"
+        << setw(8) << "Room"
+        << setw(10) << "Fee" << "\n";
+
+    cout << string(80, '-') << "\n";
+
+    int count = 0;
+
+    for (int i = 0; i < totalStudents; i++)
+    {
+        if (students[i].feePaid == paid)
+        {
+            cout << left
+                << setw(12) << students[i].id
+                << setw(20) << students[i].name
+                << setw(15) << students[i].department
+                << setw(15) << students[i].phone
+                << setw(8) << students[i].roomNumber
+                << setw(10) << students[i].hostelFee << "\n";
+            count++;
+        }
+    }
+
+    if (count == 0)
+    {
+        cout << "No " << (paid ? "paid" : "unpaid") << " students found.\n";
+    }
+
+    cout << string(80, '-') << "\n";
+}
+
+// -----------------------------------------
+// Fee statistics
+// -----------------------------------------
