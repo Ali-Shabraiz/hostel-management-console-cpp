@@ -921,3 +921,32 @@ void feeMenu()
 // -----------------------------------------
 // Save records to file
 // -----------------------------------------
+void saveData()
+{
+    ofstream file("students.txt");
+
+    if (!file)
+    {
+        cout << RED << "\nError saving file!" << RESET;
+        return;
+    }
+
+    for (int i = 0; i < totalStudents; i++)
+    {
+        file << students[i].id << "|"
+            << students[i].name << "|"
+            << students[i].fatherName << "|"
+            << students[i].department << "|"
+            << students[i].phone << "|"
+            << students[i].address << "|"
+            << students[i].roomNumber << "|"
+            << students[i].hostelFee << "|"
+            << students[i].feePaid << endl;
+    }
+
+    file.close();
+}
+
+// -----------------------------------------
+// Load records from file
+// -----------------------------------------
