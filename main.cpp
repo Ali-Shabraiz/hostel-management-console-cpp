@@ -149,3 +149,15 @@ int readInt(string message, int min, int max)
 // -----------------------------------------
 // Input validation for text
 // -----------------------------------------
+string readText(string message)
+{
+    string value;
+
+    do
+    {
+        cout << message;
+        getline(cin, value);
+
+        if (value.empty() || value.find_first_not_of(" \t") == string::npos)
+        {
+            cout << RED << "\nThis field cannot be empty!\n" << RESET;
