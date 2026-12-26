@@ -83,3 +83,12 @@ void clearScreen()
 // -----------------------------------------
 // Menu design
 // -----------------------------------------
+void showHeader(string title)
+{
+    int space = (64 - (int)title.length()) / 2;
+
+    cout << "\n" << CYAN << string(64, '=') << RESET;
+    cout << "\n" << string(space, ' ') << title;
+    cout << "\n" << CYAN << string(64, '=') << RESET << "\n";
+}
+
