@@ -292,3 +292,31 @@ void addStudent()
 // -----------------------------------------
 // View all students in table
 // -----------------------------------------
+void viewStudents()
+{
+    clearScreen();
+
+    cout << CYAN << "\n================ ALL STUDENTS ================\n" << RESET;
+
+    if (totalStudents == 0)
+    {
+        cout << RED << "\nNo student records found." << RESET;
+        pauseScreen();
+        return;
+    }
+
+    cout << "\n";
+
+    cout << left
+        << setw(6) << "ID"
+        << setw(17) << "Name"
+        << setw(17) << "Father Name"
+        << setw(12) << "Department"
+        << setw(15) << "Phone"
+        << setw(8) << "Room"
+        << setw(11) << "Fee"
+        << setw(10) << "Status";
+
+    cout << "\n";
+
+    cout << string(96, '-') << "\n";
