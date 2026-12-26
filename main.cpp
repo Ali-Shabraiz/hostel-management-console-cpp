@@ -373,3 +373,38 @@ void searchStudent()
 // -----------------------------------------
 // Update student
 // -----------------------------------------
+void updateStudent()
+{
+    clearScreen();
+
+    cout << CYAN << "\n========== UPDATE STUDENT ==========\n" << RESET;
+
+    int id = readInt("\nEnter Student ID: ", 1, 999999999);
+
+    int index = findStudent(id);
+
+    if (index == -1)
+    {
+        cout << RED << "\nStudent not found!" << RESET;
+        pauseScreen();
+        return;
+    }
+
+    cout << "\nEnter new student information:\n";
+
+    students[index].name = readText("Enter New Name: ");
+    students[index].fatherName = readText("Enter New Father Name: ");
+    students[index].department = readText("Enter New Department: ");
+    students[index].phone = readText("Enter New Phone Number: ");
+    students[index].address = readText("Enter New Address: ");
+
+    saveData();
+
+    cout << GREEN << "\nStudent record updated successfully!" << RESET;
+
+    pauseScreen();
+}
+
+// -----------------------------------------
+// Delete student
+// -----------------------------------------
