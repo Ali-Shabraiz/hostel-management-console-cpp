@@ -876,3 +876,48 @@ void feeStatistics()
 // -----------------------------------------
 // Fee management menu
 // -----------------------------------------
+void feeMenu()
+{
+    int choice;
+
+    do
+    {
+        clearScreen();
+
+        showHeader("FEE MANAGEMENT");
+
+        showOption(1, "Pay Hostel Fee");
+        showOption(2, "View Fee Records");
+        showOption(3, "Fee Statistics");
+        showOption(4, "Back to Main Menu");
+
+        choice = readInt("\n\nEnter Your Choice  " + YELLOW + "> " + RESET, 1, 4);
+
+        switch (choice)
+        {
+        case 1:
+            payFee();
+            break;
+
+        case 2:
+            viewFeeRecords();
+            break;
+
+        case 3:
+            feeStatistics();
+            break;
+
+        case 4:
+            break;
+        }
+
+    } while (choice != 4);
+}
+
+// =========================================
+// FILE HANDLING
+// =========================================
+
+// -----------------------------------------
+// Save records to file
+// -----------------------------------------
