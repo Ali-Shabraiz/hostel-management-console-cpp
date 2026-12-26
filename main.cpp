@@ -110,3 +110,14 @@ void pauseScreen()
 // -----------------------------------------
 // Input validation for integers
 // -----------------------------------------
+int readInt(string message, int min, int max)
+{
+    string input;
+
+    while (true)
+    {
+        cout << message;
+        getline(cin, input);
+
+        // Input must have 1 to 9 characters
+        bool valid = input.length() >= 1 && input.length() <= 9;
