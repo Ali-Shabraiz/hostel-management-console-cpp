@@ -688,3 +688,22 @@ void roomMenu()
 // -----------------------------------------
 // Pay hostel fee
 // -----------------------------------------
+void payFee()
+{
+    clearScreen();
+
+    cout << CYAN << "\n========== HOSTEL FEE PAYMENT ==========\n" << RESET;
+
+    int id = readInt("\nEnter Student ID: ", 1, 999999999);
+
+    int index = findStudent(id);
+
+    if (index == -1)
+    {
+        cout << RED << "\nStudent not found!" << RESET;
+        pauseScreen();
+        return;
+    }
+
+    cout << "\nStudent Name: " << students[index].name;
+    cout << "\nTotal Fee: Rs. " << students[index].hostelFee;
