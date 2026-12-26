@@ -211,3 +211,11 @@ int countInRoom(int room)
 // -----------------------------------------
 // A room is occupied only when it is full
 // -----------------------------------------
+bool roomOccupied(int room)
+{
+    return countInRoom(room) >= ROOM_CAPACITY;
+}
+
+// -----------------------------------------
+// Display individual student
+// -----------------------------------------
