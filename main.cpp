@@ -736,3 +736,50 @@ void payFee()
 // -----------------------------------------
 // View all fee records
 // -----------------------------------------
+void viewFeeRecords()
+{
+    clearScreen();
+
+    cout << CYAN << "\n========== HOSTEL FEE RECORDS ==========\n" << RESET;
+
+    if (totalStudents == 0)
+    {
+        cout << RED << "\nNo student records found!" << RESET;
+        pauseScreen();
+        return;
+    }
+
+    cout << "\n";
+
+    cout << left
+        << setw(10) << "ID"
+        << setw(20) << "Student Name"
+        << setw(15) << "Room"
+        << setw(15) << "Fee Amount"
+        << setw(15) << "Fee Status";
+
+    cout << "\n" << string(75, '-') << "\n";
+
+    for (int i = 0; i < totalStudents; i++)
+    {
+        cout << left
+            << setw(10) << students[i].id
+            << setw(20) << students[i].name
+            << setw(15) << students[i].roomNumber
+            << setw(15) << students[i].hostelFee
+            << (students[i].feePaid ? GREEN : RED)
+            << setw(15) << (students[i].feePaid ? "Paid" : "Unpaid") << RESET;
+
+        cout << "\n";
+    }
+
+    cout << string(75, '-') << "\n";
+
+    pauseScreen();
+}
+
+// -----------------------------------------
+// Show table of paid or unpaid students
+// paid = true  -> paid students
+// paid = false -> unpaid students
+// -----------------------------------------
