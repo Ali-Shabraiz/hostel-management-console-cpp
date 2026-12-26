@@ -950,3 +950,47 @@ void saveData()
 // -----------------------------------------
 // Load records from file
 // -----------------------------------------
+void loadData()
+{
+    ifstream file("students.txt");
+
+    if (!file)
+    {
+        return;
+    }
+
+    totalStudents = 0;
+
+    string line;
+
+    while (getline(file, line) && totalStudents < MAX_STUDENTS)
+    {
+        string fields[9];
+        int count = 0;
+        int start = 0;
+
+        while (count < 9 && start < line.length())
+        {
+            int end = line.find('|', start);
+
+            if (end == -1)
+            {
+                end = line.length();
+            }
+
+            fields[count] = line.substr(start, end - start);
+            count++;
+            start = end + 1;
+        }
+
+        if (count != 9)
+        {
+            continue;
+        }
+
+        try
+        {
+            Student s;
+
+            s.id = stoi(fields[0]);
+            s.name = fields[1];
