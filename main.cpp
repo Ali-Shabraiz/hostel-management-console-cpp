@@ -643,3 +643,48 @@ void transferRoom()
 // -----------------------------------------
 // Room management menu
 // -----------------------------------------
+void roomMenu()
+{
+    int choice;
+
+    do
+    {
+        clearScreen();
+
+        showHeader("ROOM MANAGEMENT");
+
+        showOption(1, "View All Rooms");
+        showOption(2, "View Available Rooms");
+        showOption(3, "Transfer Student Room");
+        showOption(4, "Back to Main Menu");
+
+        choice = readInt("\n\nEnter Your Choice  " + YELLOW + "> " + RESET, 1, 4);
+
+        switch (choice)
+        {
+        case 1:
+            viewAllRooms();
+            break;
+
+        case 2:
+            availableRooms();
+            break;
+
+        case 3:
+            transferRoom();
+            break;
+
+        case 4:
+            break;
+        }
+
+    } while (choice != 4);
+}
+
+// =========================================
+// FEE MANAGEMENT
+// =========================================
+
+// -----------------------------------------
+// Pay hostel fee
+// -----------------------------------------
