@@ -268,3 +268,27 @@ void addStudent()
     s.address = readText("Enter Address: ");
 
     s.roomNumber = readInt("Enter Room Number (1-20): ", 1, TOTAL_ROOMS);
+
+    if (roomOccupied(s.roomNumber))
+    {
+        cout << RED << "\nThis room is full!" << RESET;
+        pauseScreen();
+        return;
+    }
+
+    s.hostelFee = HOSTEL_FEE;
+    s.feePaid = false;
+
+    students[totalStudents] = s;
+    totalStudents++;
+
+    saveData();
+
+    cout << GREEN << "\nStudent added successfully!" << RESET;
+
+    pauseScreen();
+}
+
+// -----------------------------------------
+// View all students in table
+// -----------------------------------------
