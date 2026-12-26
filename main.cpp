@@ -161,3 +161,19 @@ string readText(string message)
         if (value.empty() || value.find_first_not_of(" \t") == string::npos)
         {
             cout << RED << "\nThis field cannot be empty!\n" << RESET;
+        }
+        else if (value.find('|') != string::npos)
+        {
+            cout << RED << "\nThe character | is not allowed!\n" << RESET;
+        }
+        else
+        {
+            return value;
+        }
+
+    } while (true);
+}
+
+// -----------------------------------------
+// Find student using ID
+// -----------------------------------------
